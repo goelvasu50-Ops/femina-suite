@@ -2526,7 +2526,8 @@ targetOrderId = typedBillNo || `${settings.orderPrefix}-${orderCounter++}`;
         colony: (document.getElementById("custColony")?.value || "").trim(),
 landmark: (document.getElementById("custLandmark")?.value || "").trim(),
 address: (document.getElementById("custAddress")?.value || "").trim(),
-notes: [document.getElementById("orderNotes").value.trim(), [document.getElementById("custColony")?.value, document.getElementById("custAddress")?.value, document.getElementById("custLandmark")?.value ? "Near " + document.getElementById("custLandmark").value.trim() : ""].map(x => (x || "").trim()).filter(Boolean).join(", ")].filter(Boolean).join(" | 📍 "),
+notes: document.getElementById("orderNotes").value.trim(),
+    
         
         urgent: isUrgent,
         urgentFee: calc.urgentFee,
