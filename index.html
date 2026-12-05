@@ -3199,6 +3199,8 @@ targetOrderId = typedBillNo || `${settings.orderPrefix}-${orderCounter++}`;
       const text = [
         `Hello *${o.customerName}*,`,
         `Your clothes are ready at *${settings.shopName}* (Bill *${o.id}*).`,
+              `Clothes are ready at *${settings.shopName}* and will be delivered to you today.`,
+        
         due > 0 ? `Pending Amount: *${fmtINR(due)}*` : `Payment: Full Paid`,
         upiLine,
         `Phone: ${settings.shopPhone}`
