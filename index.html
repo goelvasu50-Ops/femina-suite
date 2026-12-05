@@ -3921,7 +3921,7 @@ if (Number.isFinite(nextSerial) && nextSerial >= 1) {
 const ADDRESS_KEY = 'femina_addresses';
 
 function togglePickupFields() {
-  const isPickup = document.querySelector('input[name="orderType"]:checked').value === 'pickup';
+  const isPickup = document.getElementById('isPickupOrder').checked;
   document.getElementById('pickupFields').style.display = isPickup ? 'block' : 'none';
 }
 
@@ -3933,7 +3933,6 @@ document.getElementById('custPhone').addEventListener('blur', function () {
     document.getElementById('custColony').value = saved.colony || '';
     document.getElementById('custAddress').value = saved.address || '';
     document.getElementById('custLandmark').value = saved.landmark || '';
-    document.getElementById('custMapsLink').value = saved.mapsLink || '';
   }
 });
 
@@ -3946,25 +3945,17 @@ function saveCustomerAddress(phone) {
   book[cleanPhone] = {
     colony: document.getElementById('custColony').value,
     address: address,
-    landmark: document.getElementById('custLandmark').value.trim(),
-    mapsLink: document.getElementById('custMapsLink').value.trim()
+    landmark: document.getElementById('custLandmark').value.trim()
   };
   localStorage.setItem(ADDRESS_KEY, JSON.stringify(book));
 }
 
 function getDeliveryFee(subtotal) {
-  const orderType = document.querySelector('input[name="orderType"]:checked').value;
-  if (orderType !== 'pickup') return { fee: 0, label: '' };
-
+  if (!document.getElementById('isPickupOrder').checked) return { fee: 0, label: '' };
   const offerEnd = new Date('2027-01-15T23:59:59');
   if (new Date() <= offerEnd) return { fee: 0, label: 'Delivery: ₹0 (Winter Special Free)' };
   if (subtotal >= 300) return { fee: 0, label: 'Delivery: ₹0 (Free on ₹300+)' };
   return { fee: 40, label: 'Delivery: ₹40' };
-}
-
-function getConditionNotes() {
-  const checked = [...document.querySelectorAll('.cond-check:checked')].map(el => el.value);
-  return checked.length ? `Note: ${checked.join(', ')}` : '';
 }
 
 function sendStatusWA(type) {
@@ -3973,12 +3964,11 @@ function sendStatusWA(type) {
   if (phone.length !== 10) return alert('Enter a valid 10-digit phone number.');
 
   saveCustomerAddress(phone);
-  const notes = getConditionNotes();
   const delivery = getDeliveryFee(0);
 
   let msg = '';
   if (type === 'bill') {
-    msg = `Namaste ${name} ji,\nThank you for booking with *Femina Dry Cleaners*!\n\n${delivery.label ? delivery.label + '\n' : ''}${notes ? notes + '\n' : ''}\nPay easily via UPI: *9838104148@ibl*\n— Femina Dry Cleaners, Gonda`;
+    msg = `Namaste ${name} ji,\nThank you for booking with *Femina Dry Cleaners*!\n\n${delivery.label ? delivery.label + '\n' : ''}Pay easily via UPI: *9838104148@ibl*\n— Femina Dry Cleaners, Gonda`;
   } else if (type === 'ready') {
     msg = `Namaste ${name} ji,\nYour clothes are freshly cleaned and ready! Shall we deliver them in our 5–7 PM slot today?\n— Femina Dry Cleaners, Gonda`;
   } else if (type === 'checkin') {
@@ -3987,6 +3977,7 @@ function sendStatusWA(type) {
 
   window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
+    
         
   </script>
   
