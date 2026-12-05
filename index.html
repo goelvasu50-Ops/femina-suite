@@ -2726,7 +2726,8 @@ targetOrderId = typedBillNo || `${settings.orderPrefix}-${orderCounter++}`;
               <div class="order-meta">
                 <span>${ICONS.phone} ${esc(o.phone || "-")}</span>
                 <span>${ICONS.cal} Delivery ${esc(o.deliveryDate || "-")}</span>
-                 ${(() => { const b = JSON.parse(localStorage.getItem('femina_addresses') || '{}'); const p = String(o.phone || '').replace(/\D/g, '').slice(-10); const d = b[p] || {}; const a = [o.colony || d.colony, o.address || d.address, (o.landmark || d.landmark) ? `Near ${o.landmark || d.landmark}` : ''].filter(Boolean).join(', '); return a ? `<div style="font-size:12px; margin-top:3px; font-weight:700;">📍 ${typeof esc === 'function' ? esc(a) : a}</div>` : ''; })()}
+                                  ${orderAddrLine ? '<div style="font-size:12px;margin-top:3px;font-weight:700;">📍 ' + esc(orderAddrLine) + '</div>' : ''}
+    
                   
               </div>
               ${o.notes ? `<div class="muted-sm" style="margin-top:3px; color:var(--ink-2);">Note: ${esc(o.notes)}</div>` : ""}
