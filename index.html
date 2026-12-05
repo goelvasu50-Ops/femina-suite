@@ -2152,7 +2152,11 @@
       editingExistingPaid = Number(o.paid) || 0;
       removedEditPhotoIds = [];
       lastAutoJumpedPhone = normalize10DigitPhone(o.phone || "");
-
+const _addr = JSON.parse(localStorage.getItem('femina_addresses') || '{}')[(o.phone || '').replace(/\D/g, '').slice(-10)] || {};
+if (document.getElementById('custColony')) document.getElementById('custColony').value = o.colony || _addr.colony || '';
+if (document.getElementById('custLandmark')) document.getElementById('custLandmark').value = o.landmark || _addr.landmark || '';
+if (document.getElementById('custAddress')) document.getElementById('custAddress').value = o.address || _addr.address || '';
+    
       document.getElementById("custPhone").value = o.phone || "";
       document.getElementById("custName").value = o.customerName || "";
       document.getElementById("deliveryDate").value = o.deliveryDate || addDaysISO(3);
