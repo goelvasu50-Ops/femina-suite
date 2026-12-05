@@ -1219,6 +1219,13 @@
           <button type="button" class="btn btn-primary btn-lg btn-block" id="btnSaveBill" onclick="saveOrder(false)">Save Bill</button>
           <button type="button" class="btn btn-whatsapp btn-lg btn-block" id="btnSaveBillWA" onclick="saveOrder(true)">Save &amp; WhatsApp</button>
         </div>
+        <!-- Quick Pickup/Drop WhatsApp Actions -->
+<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+  <button type="button" class="btn btn-outline" style="flex:1;" onclick="sendStatusWA('bill')">1. Send Bill + UPI</button>
+  <button type="button" class="btn btn-outline" style="flex:1;" onclick="sendStatusWA('ready')">2. Ready for Delivery</button>
+  <button type="button" class="btn btn-outline" style="flex:1;" onclick="sendStatusWA('checkin')">3. 48-Hr Check-In</button>
+</div>
+        
       </div>
     </section>
 
