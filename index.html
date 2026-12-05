@@ -2701,7 +2701,14 @@ targetOrderId = typedBillNo || `${settings.orderPrefix}-${orderCounter++}`;
                           o.status === "In Process" ? "badge-processing" :
                           o.status === "Ready" ? "badge-ready" : "badge-delivered";
         const photoCount = (o.photos || []).length;
-
+      const _addrBook = JSON.parse(localStorage.getItem('femina_addresses') || '{}');
+      const _cleanPh = (o.phone || '').replace(/\D/g, '').slice(-10);
+      const _fbAddr = _addrBook[_cleanPh] || {};
+      const _col = o.colony || _fbAddr.colony || '';
+      const _lmk = o.landmark || _fbAddr.landmark || '';
+      const _str = o.address || _fbAddr.address || '';
+      const orderAddrLine = [_col, _str, _lmk ? `Near ${_lmk}` : ''].filter(Boolean).join(', ');
+        
         return `
         <div class="order-card ${o.urgent && o.status !== 'Delivered' ? 'urgent' : ''} ${stale ? 'stale-rack' : (o.status === 'Ready' ? 'ready' : '')}">
           <div class="order-top">
@@ -2719,6 +2726,7 @@ targetOrderId = typedBillNo || `${settings.orderPrefix}-${orderCounter++}`;
               <div class="order-meta">
                 <span>${ICONS.phone} ${esc(o.phone || "-")}</span>
                 <span>${ICONS.cal} Delivery ${esc(o.deliveryDate || "-")}</span>
+                                  ${orderAddrLine ? `<span>📍 <strong>${esc(orderAddrLine)}</strong></span>` : ''}                    
               </div>
               ${o.notes ? `<div class="muted-sm" style="margin-top:3px; color:var(--ink-2);">Note: ${esc(o.notes)}</div>` : ""}
             </div>
