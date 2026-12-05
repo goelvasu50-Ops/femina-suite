@@ -1038,7 +1038,55 @@
           <span id="repeatBannerText">Old customer found</span>
           <button type="button" class="btn btn-sm btn-outline" onclick="clearCustomerFields()">Clear</button>
         </div>
+<!-- 1. Order Type Toggle -->
+<div class="field" style="margin-top: 8px;">
+  <label>Order Type</label>
+  <div style="display:flex; gap:16px; padding:4px 0;">
+    <label style="display:inline-flex; align-items:center; gap:6px; margin:0;"><input type="radio" name="orderType" value="walkin" checked onchange="togglePickupFields()"> Walk-In</label>
+    <label style="display:inline-flex; align-items:center; gap:6px; margin:0;"><input type="radio" name="orderType" value="pickup" onchange="togglePickupFields()"> Home Pickup / Drop</label>
+  </div>
+</div>
 
+<!-- 2. Pickup Address Section (Hidden for Walk-In) -->
+<div id="pickupFields" style="display: none; margin-bottom: 10px;">
+  <div class="grid-2">
+    <div class="field">
+      <label for="custColony">Colony / Area</label>
+      <select id="custColony">
+        <option value="">Select Colony</option>
+        <option value="Civil Lines">Civil Lines</option>
+        <option value="Awas Vikas">Awas Vikas</option>
+        <option value="Guddumal Chauraha">Guddumal Chauraha</option>
+        <option value="Station Road">Station Road</option>
+        <option value="Utraula Road">Utraula Road</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="custLandmark">Landmark (Optional)</label>
+      <input type="text" id="custLandmark" placeholder="Near..." />
+    </div>
+  </div>
+  <div class="field">
+    <label for="custAddress">House No. / Full Address</label>
+    <input type="text" id="custAddress" placeholder="Full doorstep address" />
+  </div>
+  <div class="field">
+    <label for="custMapsLink">Google Maps Link (Optional)</label>
+    <input type="url" id="custMapsLink" placeholder="Paste Maps link" />
+  </div>
+</div>
+
+<!-- 3. Garment Condition Notes -->
+<div class="field" style="margin-bottom: 10px;">
+  <label>Condition Notes (Optional)</label>
+  <div style="display:flex; flex-wrap:wrap; gap:12px; padding:4px 0;">
+    <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" class="cond-check" value="Pre-existing stain"> Pre-existing stain</label>
+    <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" class="cond-check" value="Loose button"> Loose button</label>
+    <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" class="cond-check" value="Delicate zari/work"> Delicate zari/work</label>
+  </div>
+</div>
+        
         <div class="grid-2">
           <div class="field">
             <label for="custPhone">Phone Number</label>
